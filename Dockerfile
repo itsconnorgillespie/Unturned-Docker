@@ -2,9 +2,11 @@ FROM debian:trixie-slim
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV LANG=C.UTF-8
+ENV GAME_ID=1110390
 
 ENV SERVER_NAME=server
 ENV OPENMOD_INSTALL=false
+ENV OPENMOD_INSTALL_URL=https://github.com/openmod/openmod/releases/latest/download/OpenMod.Unturned.Module.zip
 ENV ROCKETMOD_INSTALL=false
 ENV STEAMCMD_INSTALL_URL=https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz
 ENV STEAMCMD_SEED_DIR=/opt/steamcmd
@@ -13,8 +15,6 @@ ENV STEAMCMD_MAX_ATTEMPTS=5
 ENV STEAMCMD_RETRY_DELAY=10
 ENV STEAMCMD_TIMEOUT=300
 ENV GAME_INSTALL_DIR=/home/steam/Unturned
-ENV GAME_ID=1110390
-ENV OPENMOD_INSTALL_URL=https://github.com/openmod/openmod/releases/latest/download/OpenMod.Unturned.Module.zip
 
 EXPOSE 27015/tcp
 EXPOSE 27016/tcp
