@@ -20,27 +20,57 @@ docker run -it -d \
 ### Environment Variables
 The following environment variables can be utilized to tailor the Docker image to your specific needs.
 
-1. `GAME_INSTALL_DIR`
-- Expected: string
-- Default: "/home/steam/Unturned"
-- Description: Define an alternate game installation directory.
-
-2. `SERVER_NAME`
+1. `SERVER_NAME`
 - Expected: string
 - Default: "server"
 - Description: Define the name of the server.
 
-3. `OPENMOD_INSTALL_URL`
-- Expected: string
-- Default: *Latest OpenMod GitHub Release*
-- Description: Define a specific OpenMod module to install. 
-
-4. `OPENMOD_INSTALL`
+2. `OPENMOD_INSTALL`
 - Expected: "true" or "false"
 - Default: "false"
 - Description: If enabled, installs OpenMod if not already installed. If disabled, removes OpenMod if installed.
 
-5. `ROCKETMOD_INSTALL`
+3. `ROCKETMOD_INSTALL`
 - Expected: "true" or "false"
 - Default: "false"
 - Description: If enabled, installs RocketMod if not already installed. If disabled, removes RocketMod if installed.
+
+4. `STEAMCMD_INSTALL_URL`
+- Expected: string
+- Default: *Latest SteamCMD for Linux from Valve*
+- Description: Define the URL SteamCMD is downloaded from when building the image. Must be an HTTPS URL. Only applies at build time.
+
+5. `STEAMCMD_SEED_DIR`
+- Expected: string
+- Default: "/opt/steamcmd"
+- Description: Define the directory the image stores SteamCMD in. SteamCMD is copied from here to `STEAMCMD_INSTALL_DIR` on first start.
+
+6. `STEAMCMD_INSTALL_DIR`
+- Expected: string
+- Default: "/home/steam/steamcmd"
+- Description: Define the writable directory SteamCMD runs and updates from.
+
+7. `STEAMCMD_MAX_ATTEMPTS`
+- Expected: integer
+- Default: 5
+- Description: Define the number of attempts to install or update the server before exiting.
+
+8. `STEAMCMD_RETRY_DELAY`
+- Expected: integer
+- Default: 10
+- Description: Define the number of seconds to wait between failed install or update attempts.
+
+9. `STEAMCMD_TIMEOUT`
+- Expected: integer
+- Default: 300
+- Description: Define the number of seconds an install or update attempt can run before it is considered failed.
+
+10. `GAME_INSTALL_DIR`
+- Expected: string
+- Default: "/home/steam/Unturned"
+- Description: Define an alternate game installation directory.
+
+11. `OPENMOD_INSTALL_URL`
+- Expected: string
+- Default: *Latest OpenMod GitHub Release*
+- Description: Define a specific OpenMod module to install. Must be an HTTPS URL.
