@@ -81,11 +81,13 @@ elif [ -d "$ROCKETMOD_DIR" ]; then
     rm -rf "$ROCKETMOD_DIR"
 fi
 
-SERVER_ARGS=(+InternetServer/"$SERVER_NAME")
+SERVER_ARGS=()
 
 if [ -n "$STEAM_GSLT" ]; then
     SERVER_ARGS+=(-GSLT "$STEAM_GSLT")
 fi
+
+SERVER_ARGS+=(+InternetServer/"$SERVER_NAME")
 
 # Keep ServerHelper.sh alive on SIGTERM so the server can save before the container exits.
 trap '' TERM
