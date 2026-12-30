@@ -3,5 +3,6 @@
 Dockerfile
 LICENSE.md
 README.md
+.gitattributes
 .gitignore
 .github
